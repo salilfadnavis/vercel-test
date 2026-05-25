@@ -1,0 +1,15 @@
+---
+description: Project stack — Next.js, Tailwind CSS, shadcn/ui, Vercel
+alwaysApply: true
+---
+
+# Project Stack
+
+This is a Next.js App Router web app deployed on Vercel.
+
+- **Framework**: Next.js (App Router), React, TypeScript
+- **Styling**: Tailwind CSS
+- **UI**: shadcn/ui (Radix UI primitives)
+- **Hosting**: Vercel
+
+Prefer Server Components by default. Add `use client` only for interactivity (events, hooks, browser APIs). Use shadcn/ui components from `components/ui/` before building custom UI. Keep changes scoped to the request.

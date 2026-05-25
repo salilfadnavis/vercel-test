@@ -1,0 +1,40 @@
+---
+description: Vercel deployment — env vars, functions, middleware, caching
+globs: vercel.json,**/middleware.ts,app/api/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Vercel Deployment
+
+## Environment variables
+
+- Never hard-code secrets; use `process.env.VARIABLE_NAME`
+- Prefix browser-exposed vars with `NEXT_PUBLIC_`
+- Use `.env.local` locally; never commit secrets
+- Manage per-environment values in the Vercel dashboard or `vercel env`
+
+## Functions & middleware
+
+- Keep serverless functions small — bundle size affects cold starts
+- Use Edge runtime for lightweight auth, redirects, and geo routing
+- Use Node runtime for DB drivers, heavy compute, or Node-only packages
+- Keep `middleware.ts` fast; scope with `matcher` to required routes only
+
+```typescript
+export const config = {
+  matcher: ['/dashboard/:path*', '/api/:path*'],
+}
+```
+
+## Performance & caching
+
+- Set intentional `Cache-Control` / Next.js caching (`revalidate`, tags) for static and ISR content
+- Use connection pooling for external databases in serverless (no persistent connections)
+- Stream long responses (e.g. LLM output) instead of buffering
+
+## Production hygiene
+
+- Rely on Git integration for preview deployments per PR; promote from protected branches
+- Add security headers via `next.config` or `vercel.json` (CSP, HSTS, `X-Frame-Options`)
+- Never log tokens, passwords, or PII in function output
+- Use Vercel Analytics / Speed Insights for real-user monitoring

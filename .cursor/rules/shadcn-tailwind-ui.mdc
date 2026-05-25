@@ -1,0 +1,45 @@
+---
+description: shadcn/ui and Tailwind CSS styling patterns
+globs: components/**/*.{ts,tsx},app/**/*.tsx
+alwaysApply: false
+---
+
+# shadcn/ui + Tailwind CSS
+
+## Component usage
+
+- Install/add components via the shadcn CLI; keep primitives in `components/ui/`
+- Compose shadcn/ui + Radix primitives before writing bespoke UI
+- Extend variants with `cva` and `cn()` from `@/lib/utils` — don't duplicate class strings
+- Put feature components in `components/` (e.g. `components/auth-wizard/`)
+
+## Tailwind
+
+- Use utility classes; avoid custom CSS unless utilities can't express the design
+- Mobile-first responsive design: base styles, then `sm:`, `md:`, `lg:` breakpoints
+- Support light and dark mode using Tailwind `dark:` variants and CSS variables from the shadcn theme
+- Keep class order consistent: layout → spacing → typography → color → state
+
+## Accessibility & UX
+
+- Preserve Radix accessibility behavior; don't remove focus rings or ARIA attributes
+- Pair icons with visible text or `aria-label`
+- Provide loading, empty, and error states for async UI
+- Use semantic HTML (`button`, `nav`, `main`) before div soup
+
+## Examples
+
+```tsx
+// ✅ Compose shadcn primitives
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+
+export function StatsCard({ title, value }: { title: string; value: string }) {
+  return (
+    <Card>
+      <CardHeader><CardTitle>{title}</CardTitle></CardHeader>
+      <CardContent><p className="text-2xl font-semibold">{value}</p></CardContent>
+    </Card>
+  )
+}
+```

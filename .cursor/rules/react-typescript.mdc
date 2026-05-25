@@ -1,0 +1,44 @@
+---
+description: React and TypeScript conventions for components and hooks
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# React & TypeScript
+
+## Code style
+
+- Write concise, functional TypeScript — no classes for UI
+- Structure files: exported component, subcomponents, helpers, types
+- Use early returns and guard clauses for validation and errors
+- Prefix event handlers with `handle` (`handleSubmit`, `handleClick`)
+- Favor named exports for components
+
+## TypeScript
+
+- Use TypeScript everywhere; enable strict mode
+- Prefer `interface` for object shapes; use `type` for unions/intersections
+- Avoid `enum`; use `as const` maps instead
+- Avoid `any`; prefer `unknown` with narrowing
+- Use `satisfies` when validating object literals against a type
+
+## Performance
+
+- Minimize `'use client'`, `useEffect`, and `setState`
+- Dynamically import non-critical client components
+- Optimize Web Vitals (LCP, CLS, INP)
+- Validate forms with Zod; keep schemas near Server Actions or API handlers
+
+## Examples
+
+```typescript
+// ❌ BAD — client fetch for server data
+'use client'
+useEffect(() => { fetch('/api/user').then(...) }, [])
+
+// ✅ GOOD — server fetch in RSC
+export default async function Profile() {
+  const user = await getUser()
+  return <ProfileCard user={user} />
+}
+```
